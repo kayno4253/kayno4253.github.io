@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Herion의 Android 및 Windows 앱 11개 소개 영상과 공식 설치 링크를 확인하세요.">
+  <link rel="canonical" href="https://kayno4253.github.io/herion-videos.html">
+  <title>앱 소개 영상 | Herion Apps</title>
+  <style>
+    :root {
+      --ink: #172722;
+      --muted: #495b54;
+      --paper: #f7f8f3;
+      --surface: #fff;
+      --line: #d7e0d8;
+      --hero: #12332c;
+      --hero-muted: #d4e8dc;
+      --mint: #c9f27f;
+      --action: #155444;
+      --focus: #2075b9;
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible, video:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    .shell {
+      width: min(76rem, 100% - clamp(2rem, 7vw, 7rem));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 1;
+      inset: 0.75rem auto auto 0.75rem;
+      padding: 0.625rem 1rem;
+      transform: translateY(-160%);
+      background: var(--surface);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .masthead {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .masthead .shell {
+      display: flex;
+      min-height: 4.25rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .wordmark {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+    }
+
+    .masthead a {
+      padding-block: 0.65rem;
+      color: var(--action);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .masthead a:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+
+    main {
+      padding-block: clamp(1.5rem, 4vw, 3.75rem) 4rem;
+    }
+
+    .hero {
+      display: flex;
+      gap: 1.75rem 3rem;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: clamp(1.5rem, 5vw, 3.75rem);
+      color: #f9fff9;
+      background: var(--hero);
+      border-radius: clamp(1rem, 2vw, 1.75rem);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 5.8vw, 4.5rem);
+      line-height: 1.16;
+      letter-spacing: -0.065em;
+      word-break: keep-all;
+    }
+
+    .hero p {
+      max-width: 31rem;
+      margin: 0.8rem 0 0;
+      color: var(--hero-muted);
+      font-size: clamp(0.98rem, 1.8vw, 1.12rem);
+      word-break: keep-all;
+    }
+
+    .catalog-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .catalog-nav a {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: 0.45rem 0.95rem;
+      border: 1px solid #648679;
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .catalog-nav a:hover {
+      color: var(--hero);
+      background: var(--mint);
+      border-color: var(--mint);
+    }
+
+    .catalog-nav a:focus-visible {
+      outline-color: var(--mint);
+    }
+
+    .catalog-section {
+      --cover: #173a34;
+      margin-top: clamp(2.25rem, 6vw, 4.5rem);
+      scroll-margin-top: 1.5rem;
+    }
+
+    #everyday {
+      --cover: #48311d;
+    }
+
+    #games {
+      --cover: #352749;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      line-height: 1.35;
+      letter-spacing: -0.06em;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(0.875rem, 2.2vw, 1.5rem);
+    }
+
+    .card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 1.1rem;
+      background: var(--surface);
+      scroll-margin-top: 1.5rem;
+    }
+
+    .card:target {
+      outline: 2px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    .video-frame {
+      position: relative;
+      display: grid;
+      aspect-ratio: 16 / 9;
+      border-radius: 1.02rem 1.02rem 0 0;
+      background: var(--cover);
+    }
+
+    .video-frame video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: inherit;
+      background: #101a17;
+      object-fit: contain;
+    }
+
+
+    .card-info {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: clamp(1rem, 2.4vw, 1.35rem);
+    }
+
+    .aim {
+      margin: 0;
+      color: var(--action);
+      font-size: 0.82rem;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    h3 {
+      margin: 0.25rem 0 0;
+      font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+      line-height: 1.25;
+      letter-spacing: -0.04em;
+      overflow-wrap: anywhere;
+    }
+
+    .details {
+      margin: 0.6rem 0 0.9rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      word-break: keep-all;
+    }
+
+    .install-link {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: auto;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid #c7ded2;
+      border-radius: 0.65rem;
+      color: var(--action);
+      background: #edf6ef;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .install-link:hover {
+      background: #d9ebdf;
+      border-color: #9bbdac;
+    }
+
+    @media (max-width: 57rem) {
+      .hero {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 38rem) {
+      .cards {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+  <header class="masthead">
+    <div class="shell">
+      <span class="wordmark" lang="en">Herion Apps</span>
+      <a href="./">앱 목록 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <div class="hero">
+      <div>
+        <h1>앱 소개 영상</h1>
+        <p>Herion의 Android 및 Windows 앱 11개를 영상으로 보고 공식 설치 페이지로 이동하세요.</p>
+      </div>
+      <nav class="catalog-nav" aria-label="앱 분류">
+        <ul>
+          <li><a href="#tools">업무와 학습</a></li>
+          <li><a href="#everyday">일상과 기록</a></li>
+          <li><a href="#games">게임</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <section class="catalog-section" id="tools" aria-labelledby="tools-heading">
+      <h2 id="tools-heading">업무와 학습</h2>
+      <div class="cards">
+        <article class="card" id="soundbridge" aria-labelledby="soundbridge-title">
+          <div class="video-frame">
+            <video id="soundbridge-video" controls preload="none" playsinline aria-label="SoundBridge 소개 영상" poster="./soundbridge-poster.jpg">
+              <source src="./soundbridge.mp4" type="video/mp4">
+              <a href="./soundbridge.mp4">SoundBridge MP4 영상 열기</a>
+            </video>
+          </div>
+          <div class="card-info">
+            <p class="aim">PC 오디오를 휴대폰으로</p>
+            <h3 id="soundbridge-title">SoundBridge</h3>
+            <p class="details">PC에서 재생 중인 소리를 같은 네트워크의 휴대폰으로 들어보세요.</p>
+            <a class="install-link" data-platform="play" href="https://play.google.com/store/apps/details?id=com.elne.soundbridge&amp;referrer=utm_source%3Dherion_github_video%26utm_medium%3Dorganic%26utm_campaign%3Dherion_videos_20261128" aria-label="SoundBridge Google Play에서 보기">
+              Google Play에서 보기 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+        <article class="card" id="speakready" aria-labelledby="speakready-title">
+          <div class="video-frame">
+            <video id="speakready-video" controls preload="none" playsinline aria-label="SpeakReady 소개 영상" poster="./speakready-poster.jpg">
+              <source src="./speakready.mp4" type="video/mp4">
+              <a href="./speakready.mp4">SpeakReady MP4 영상 열기</a>
+            </video>
+          </div>
+          <div class="card-info">
+            <p class="aim">발표와 면접 연습</p>
+            <h3 id="speakready-title">SpeakReady</h3>
+            <p class="details">대본을 준비하고, 타이머와 녹음으로 발표를 연습해 보세요.</p>
+            <a class="install-link" data-platform="play" href="https://play.google.com/store/apps/details?id=com.herion.speakready&amp;referrer=utm_source%3Dherion_github_video%26utm_medium%3Dorganic%26utm_campaign%3Dherion_videos_20261128" aria-label="SpeakReady Google Play에서 보기">
+              Google Play에서 보기 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+        <article class="card" id="live-translator" aria-labelledby="live-translator-title">
+          <div class="video-frame">
+            <video id="live-translator-video" controls preload="none" playsinline aria-label="실시간 번역기 소개 영상" poster="./live-translator-poster.jpg">
+              <source src="./live-translator.mp4" type="video/mp4">
+              <a href="./live-translator.mp4">실시간 번역기 MP4 영상 열기</a>
+            </video>
+          </div>
+          <div class="card-info">
+            <p class="aim">온디바이스 음성 통역</p>
+            <h3 id="live-translator-title">실시간 번역기</h3>
+            <p class="details">모델을 내려받은 뒤 음성을 기기에서 인식하고 번역할 수 있습니다.</p>
+            <a class="install-link" data-platform="play" href="https://play.google.com/store/apps/details?id=com.baronsys.realtimetranslator&amp;referrer=utm_source%3Dherion_github_video%26utm_medium%3Dorganic%26utm_campaign%3Dherion_videos_20261128" aria-label="실시간 번역기 Google Play에서 보기">
+              Google Play에서 보기 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+        <article class="card" id="elnefolio" aria-labelledby="elnefolio-title">
+          <div class="video-frame">
+            <video id="elnefolio-video" controls preload="none" playsinline aria-label="Elnefolio 소개 영상" poster="./elnefolio.jpg">
+              <source src="./elnefolio.mp4" type="video/mp4">
+              <a href="./elnefolio.mp4">Elnefolio MP4 영상 열기</a>
+            </video>
+          </div>
+          <div class="card-info">
+            <p class="aim">PDF 필기와 주석</p>
+            <h3 id="elnefolio-title">Elnefolio</h3>
+            <p class="details">읽던 PDF에 밑줄과 메모를 남기고 필기한 문서를 정리해 보세요.</p>
+            <a class="install-link" data-platform="play" href="https://play.google.com/store/apps/details?id=com.baronsys.glossa&amp;referrer=utm_source%3Dherion_github_video%26utm_medium%3Dorganic%26utm_campaign%3Dherion_videos_20261128" aria-label="Elnefolio Google Play에서 보기">
+              Google Play에서 보기 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+        <article class="card" id="polyglot" aria-labelledby="polyglot-title">
+          <div class="video-frame">
+            <video id="polyglot-video" controls preload="none" playsinline aria-label="Polyglot 소개 영상" poster="./polyglot.jpg">
+              <source src="./polyglot.mp4" type="video/mp4">
+              <a href="./polyglot.mp4">Polyglot MP4 영상 열기</a>
+            </video>
+          </div>
+          <div class="card-info">
+            <p class="aim">Windows 학습 작업 공간</p>
+            <h3 id="polyglot-title">Polyglot</h3>
+            <p class="details">학습 자료를 정리하고 단어와 문장을 복습하는 Windows 앱입니다.</p>
+            <a class="install-link" data-platform="windows" href="https://www.phihypnosis.com/apps/polyglot?utm_source=herion_github_video&amp;utm_medium=organic&amp;utm_campaign=herion_videos_20261128" aria-label="Polyglot Windows 설치 안내">
+              Windows 설치 안내 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="everyday" aria-labelledby="everyday-heading">
+      <h2 id="everyday-heading">일상과 기록</h2>
+      <div class="cards">
+        <article class="card" id="pettrainer" aria-labelledby="pettrainer-title">
+          <div class="video-frame">
+            <video id="pettrainer-video" controls preload="none" playsinline aria-label="PetTrainer 소개 영상" poster="./pettrainer-poster.jpg">
+              <source src="./pettrainer.mp4" type="video/mp4">
+              <a href="./pettrainer.mp4">PetTrainer MP4 영상 열기</a>
+            </video>
+          </div>
+          <div class="card-info">
+            <p class="aim">반려견 훈련 기록</p>
+            <h3 id="pettrainer-title">PetTrainer</h3>
+            <p class="details">클리커와 자주 쓰는 신호음을 활용하고 훈련 기록을 한곳에 모으세요.</p>
+            <a class="install-link" data-platform="play" href="https://play.google.com/store/apps/details?id=com.elne.pet_trainer&amp;referrer=utm_source%3Dherion_github_video%26utm_medium%3Dorganic%26utm_campaign%3Dherion_videos_20261128" aria-label="PetTrainer Google Play에서 보기">
+              Google Play에서 보기 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+        <article class="card" id="my-travel-map" aria-labelledby="my-travel-map-title">
+          <div class="video-frame">
+            <video id="my-travel-map-video" controls preload="none" playsinline aria-label="My Travel Map 소개 영상" poster="./my-travel-map.jpg">
+              <source src="./my-travel-map.mp4" type="video/mp4">
+              <a href="./my-travel-map.mp4">My Travel Map MP4 영상 열기</a>
+            </video>
+          </div>
+          <div class="card-info">
+            <p class="aim">지도에 남기는 여행 기록</p>
+            <h3 id="my-travel-map-title">My Travel Map</h3>
+            <p class="details">방문한 장소에 사진과 메모를 붙여 나만의 여행 지도를 만드세요.</p>
+            <a class="install-link" data-platform="play" href="https://play.google.com/store/apps/details?id=com.elne.travel_map&amp;referrer=utm_source%3Dherion_github_video%26utm_medium%3Dorganic%26utm_campaign%3Dherion_videos_20261128" aria-label="My Travel Map Google Play에서 보기">
+              Google Play에서 보기 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+        <article class="card" id="foodatlas" aria-labelledby="foodatlas-title">
+          <div class="video-frame">
+            <video id="foodatlas-video" controls preload="none" playsinline aria-label="FoodAtlas 소개 영상" poster="./foodatlas.jpg">
+              <source src="./foodatlas.mp4" type="video/mp4">
+              <a href="./foodatlas.mp4">FoodAtlas MP4 영상 열기</a>
+            </video>
+          </div>
+          <div class="card-info">
+            <p class="aim">세계 요리와 식단 기록</p>
+            <h3 id="foodatlas-title">FoodAtlas</h3>
+            <p class="details">나라별 요리를 찾아보고, 레시피와 하루 식단을 기록해 보세요.</p>
+            <a class="install-link" data-platform="play" href="https://play.google.com/store/apps/details?id=com.herion.foodatlas&amp;referrer=utm_source%3Dherion_github_video%26utm_medium%3Dorganic%26utm_campaign%3Dherion_videos_20261128" aria-label="FoodAtlas Google Play에서 보기">
+              Google Play에서 보기 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+        <article class="card" id="shadeai" aria-labelledby="shadeai-title">
+          <div class="video-frame">
+            <video id="shadeai-video" controls preload="none" playsinline aria-label="ShadeAI 소개 영상" poster="./shadeai.jpg">
+              <source src="./shadeai.mp4" type="video/mp4">
+              <a href="./shadeai.mp4">ShadeAI MP4 영상 열기</a>
+            </video>
+          </div>
+          <div class="card-info">
+            <p class="aim">퍼스널 컬러와 색상 기록</p>
+            <h3 id="shadeai-title">ShadeAI</h3>
+            <p class="details">퍼스널 컬러를 살펴보고 마음에 드는 색을 팔레트에 모아 보세요.</p>
+            <a class="install-link" data-platform="play" href="https://play.google.com/store/apps/details?id=com.elne.shadeai&amp;referrer=utm_source%3Dherion_github_video%26utm_medium%3Dorganic%26utm_campaign%3Dherion_videos_20261128" aria-label="ShadeAI Google Play에서 보기">
+              Google Play에서 보기 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="games" aria-labelledby="games-heading">
+      <h2 id="games-heading">게임</h2>
+      <div class="cards">
+        <article class="card" id="my-sudoku" aria-labelledby="my-sudoku-title">
+          <div class="video-frame">
+            <video id="my-sudoku-video" controls preload="none" playsinline aria-label="나의 스도쿠 소개 영상" poster="./my-sudoku.jpg">
+              <source src="./my-sudoku.mp4" type="video/mp4">
+              <a href="./my-sudoku.mp4">나의 스도쿠 MP4 영상 열기</a>
+            </video>
+          </div>
+          <div class="card-info">
+            <p class="aim">스도쿠 퍼즐과 별빛 원정</p>
+            <h3 id="my-sudoku-title">나의 스도쿠</h3>
+            <p class="details">다양한 크기의 보드와 변형 규칙을 풀고, 풀이 코치로 다음 수를 알아보세요.</p>
+            <a class="install-link" data-platform="play" href="https://play.google.com/store/apps/details?id=com.herion.mysudoku&amp;referrer=utm_source%3Dherion_github_video%26utm_medium%3Dorganic%26utm_campaign%3Dherion_videos_20261128" aria-label="나의 스도쿠 Google Play에서 보기">
+              Google Play에서 보기 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+        <article class="card" id="ant-farm" aria-labelledby="ant-farm-title">
+          <div class="video-frame">
+            <video id="ant-farm-video" controls preload="none" playsinline aria-label="Ant Farm 소개 영상" poster="./ant-farm.jpg">
+              <source src="./ant-farm.mp4" type="video/mp4">
+              <a href="./ant-farm.mp4">Ant Farm MP4 영상 열기</a>
+            </video>
+          </div>
+          <div class="card-info">
+            <p class="aim">개미 왕국 건설과 탐험</p>
+            <h3 id="ant-farm-title">Ant Farm</h3>
+            <p class="details">여왕개미와 함께 지하 방을 넓히고 개미를 모아 새로운 지역을 탐험하세요.</p>
+            <a class="install-link" data-platform="play" href="https://play.google.com/store/apps/details?id=com.herion.antfarm&amp;referrer=utm_source%3Dherion_github_video%26utm_medium%3Dorganic%26utm_campaign%3Dherion_videos_20261128" aria-label="Ant Farm Google Play에서 보기">
+              Google Play에서 보기 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script>
+    // The static install links also work without JavaScript.
+    const referralSources = new Map([
+      ["blogger", "herion_blogger_video"],
+      ["youtube", "herion_youtube_video"],
+    ]);
+    const origin = new URLSearchParams(window.location.search).get("from");
+    const referralSource = referralSources.get(origin);
+
+    if (referralSource) {
+      for (const link of document.querySelectorAll(".install-link")) {
+        const destination = new URL(link.href);
+        if (link.dataset.platform === "play") {
+          const referrer = new URLSearchParams(destination.searchParams.get("referrer"));
+          referrer.set("utm_source", referralSource);
+          destination.searchParams.set("referrer", referrer.toString());
+        } else {
+          destination.searchParams.set("utm_source", referralSource);
+        }
+        link.href = destination.href;
+      }
+    }
+  </script>
+</body>
+</html>
